@@ -1,0 +1,784 @@
+Спасибо за уточнение! ?? Ты абсолютно прав — я упустил важную часть: пользователь (фрилансер) должен публиковать свои **услуги** (то, что он может предложить, например, "сделаю лендинг" или "настрою API"), а также выполненные работы как проекты в портфолио (с названием, ссылкой и фото-обложкой). Это ключевой момент, и я скорректирую план, чтобы учесть **услуги** как отдельную сущность. Давай разберём, как добавить услуги, где они будут отображаться, и как это впишется в твой сайт для фрилансеров. Я также обновлю структуру базы данных (БД) в 3NF, чтобы всё было чётко.
+
+---
+
+### Что такое услуги и как они впишутся?
+По твоему описанию:
+- **Услуги** — это объявления фрилансера о том, что он может сделать (например, "Верстка сайтов за 5000 руб." или "Дизайн логотипа за 3000 руб."). Это как витрина, чтобы заказчики видели, что фрилансер предлагает.
+- **Портфолио** — это уже выполненные проекты (название, ссылка, фото-обложка), которые показывают, что фрилансер сделал раньше.
+- **Как пользователь даёт услуги?**
+  - Фрилансер регистрируется, заходит в профиль.
+  - Создаёт услугу через форму (название, описание, цена, навыки).
+  - Услуги отображаются в его профиле и в общем поиске (например, на главной или в списке заказов/услуг).
+- **Где услуги видны?**
+  - В профиле фрилансера (рядом с портфолио).
+  - На главной или отдельной странице "Услуги" с фильтрацией (по навыкам: дизайн, разработка).
+
+**Пример:**
+- Профиль фрилансера:
+  - Имя: Антон Дадоматов
+  - Навыки: React, Laravel
+  - Услуги:
+    - Верстка лендинга — 5000 руб.
+    - Настройка API — 10000 руб.
+  - Портфолио:
+    - Лендинг для кафе (ссылка, фото-обложка)
+    - API для магазина (ссылка, фото-обложка)
+
+---
+
+### Обновляем структуру сайта
+Ты указал страницы (Главная, Список заказов, Профиль, Форма портфолио, Чат) и заметил, что нет услуг. Я добавлю:
+- **Страница "Услуги"** (или интегрируем в Главную/Список заказов):
+  - Список услуг всех фрилансеров.
+  - Фильтрация по навыкам (дизайн, разработка) и цене.
+  - Кнопка "Связаться" (переход в чат).
+- **Форма создания услуги** (в профиле):
+  - Поля: название, описание, цена, навыки.
+  - Кнопка "Опубликовать".
+- **Портфолио в профиле**:
+  - Проекты только с названием, ссылкой и фото-обложкой (как ты сказал).
+
+#### Обновлённые страницы
+1. **Главная:**
+   - Заголовок "Freelance Platform".
+   - Поиск заказов/услуг (поле ввода + фильтр: дизайн, разработка).
+2. **Список заказов:**
+   - Заказы от клиентов (название, категория, цена).
+   - Фильтрация (навыки, цена).
+   - Кнопка "Подать заявку".
+3. **Список услуг** (новая страница или часть Главной):
+   - Услуги фрилансеров (название, описание, цена, навыки).
+   - Фильтрация (навыки, цена).
+   - Кнопка "Связаться".
+4. **Профиль фрилансера:**
+   - Информация: имя, навыки, рейтинг.
+   - Услуги: список с названием, описанием, ценой.
+   - Портфолио: проекты с названием, ссылкой, фото-обложкой.
+   - Кнопки: "Добавить услугу", "Добавить проект".
+5. **Форма услуги** (новая):
+   - Поля: название, описание, цена, навыки.
+   - Кнопка "Опубликовать".
+6. **Форма портфолио**:
+   - Поля: название, ссылка, фото-обложка.
+   - Кнопка "Сохранить".
+7. **Чат:**
+   - Список диалогов.
+   - Окно чата с сообщениями и полем ввода.
+
+---
+
+### Этап 1: Обновляем верстку (React)
+Ты сказал, что сначала верстка, так что добавим услуги в макеты. Я обновлю код из прошлого сообщения, включив страницу услуг и форму для них. Портфолио скорректируем под твои требования (название, ссылка, фото-обложка).
+
+#### Обновлённый код верстки
+1. **Главная (`src/App.js`)**:
+   - Добавим ссылку на страницу услуг.
+   ```jsx
+   import './App.css';
+   import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
+   import OrderList from './components/OrderList';
+   import ServiceList from './components/ServiceList';
+   import FreelancerProfile from './components/FreelancerProfile';
+   import PortfolioForm from './components/PortfolioForm';
+   import ServiceForm from './components/ServiceForm';
+   import Chat from './components/Chat';
+
+   function App() {
+     return (
+       <Router>
+         <div className="App">
+           <nav>
+             <Link to="/">Главная</Link> | <Link to="/orders">Заказы</Link> |{' '}
+             <Link to="/services">Услуги</Link> | <Link to="/profile">Профиль</Link> |{' '}
+             <Link to="/chat">Чат</Link>
+           </nav>
+           <h1>Freelance Platform</h1>
+           <Routes>
+             <Route path="/" element={<div><input type="text" placeholder="Поиск заказов/услуг..." /><select><option>Все</option><option>Дизайн</option><option>Разработка</option></select></div>} />
+             <Route path="/orders" element={<OrderList />} />
+             <Route path="/services" element={<ServiceList />} />
+             <Route path="/profile" element={<FreelancerProfile />} />
+             <Route path="/portfolio/new" element={<PortfolioForm />} />
+             <Route path="/service/new" element={<ServiceForm />} />
+             <Route path="/chat" element={<Chat />} />
+           </Routes>
+         </div>
+       </Router>
+     );
+   }
+
+   export default App;
+   ```
+
+2. **Список заказов (`src/components/OrderList.js`)**:
+   - Без изменений, всё как в прошлом сообщении.
+   ```jsx
+   function OrderList() {
+     return (
+       <div>
+         <h2>Заказы</h2>
+         <input type="text" placeholder="Поиск заказов..." />
+         <select>
+           <option>Все</option>
+           <option>Дизайн</option>
+           <option>Разработка</option>
+         </select>
+         <ul>
+           <li>Сверстать лендинг (Веб-разработка) — 5000 руб. <button>Подать заявку</button></li>
+           <li>Настроить API (Бэкенд) — 10000 руб. <button>Подать заявку</button></li>
+         </ul>
+       </div>
+     );
+   }
+
+   export default OrderList;
+   ```
+
+3. **Список услуг (`src/components/ServiceList.js`)**:
+   - Новая страница для отображения услуг фрилансеров.
+   ```jsx
+   function ServiceList() {
+     return (
+       <div>
+         <h2>Услуги фрилансеров</h2>
+         <input type="text" placeholder="Поиск услуг..." />
+         <select>
+           <option>Все</option>
+           <option>Дизайн</option>
+           <option>Разработка</option>
+         </select>
+         <ul>
+           <li>Верстка лендинга (Разработка) — 5000 руб. <button>Связаться</button></li>
+           <li>Дизайн логотипа (Дизайн) — 3000 руб. <button>Связаться</button></li>
+         </ul>
+       </div>
+     );
+   }
+
+   export default ServiceList;
+   ```
+
+4. **Профиль фрилансера (`src/components/FreelancerProfile.js`)**:
+   - Добавим услуги и скорректируем портфолио (название, ссылка, фото-обложка).
+   ```jsx
+   function FreelancerProfile() {
+     return (
+       <div>
+         <h2>Профиль фрилансера</h2>
+         <p>Имя: Антон Дадоматов</p>
+         <p>Навыки: React, Laravel, JS</p>
+         <p>Рейтинг: 4.8</p>
+         <h3>Услуги</h3>
+         <ul>
+           <li>Верстка лендинга — 5000 руб.</li>
+           <li>Настройка API — 10000 руб.</li>
+         </ul>
+         <button>Добавить услугу</button>
+         <h3>Портфолио</h3>
+         <ul>
+           <li>
+             Лендинг для кафе
+             <br />
+             <a href="https://example.com/cafe">Ссылка</a>
+             <br />
+             <img src="https://via.placeholder.com/150" alt="Обложка" />
+           </li>
+           <li>
+             API для магазина
+             <br />
+             <a href="https://example.com/shop">Ссылка</a>
+             <br />
+             <img src="https://via.placeholder.com/150" alt="Обложка" />
+           </li>
+         </ul>
+         <button>Добавить проект</button>
+       </div>
+     );
+   }
+
+   export default FreelancerProfile;
+   ```
+
+5. **Форма услуги (`src/components/ServiceForm.js`)**:
+   - Новая форма для создания услуги.
+   ```jsx
+   function ServiceForm() {
+     return (
+       <form>
+         <h2>Добавить услугу</h2>
+         <input type="text" placeholder="Название услуги" />
+         <textarea placeholder="Описание"></textarea>
+         <input type="number" placeholder="Цена (руб.)" />
+         <input type="text" placeholder="Навыки (через запятую)" />
+         <button type="submit">Опубликовать</button>
+       </form>
+     );
+   }
+
+   export default ServiceForm;
+   ```
+
+6. **Форма портфолио (`src/components/PortfolioForm.js`)**:
+   - Скорректируем под твои требования (название, ссылка, фото-обложка).
+   ```jsx
+   function PortfolioForm() {
+     return (
+       <form>
+         <h2>Добавить проект в портфолио</h2>
+         <input type="text" placeholder="Название проекта" />
+         <input type="text" placeholder="Ссылка на проект" />
+         <input type="file" accept="image/*" />
+         <button type="submit">Сохранить</button>
+       </form>
+     );
+   }
+
+   export default PortfolioForm;
+   ```
+
+7. **Чат (`src/components/Chat.js`)**:
+   - Без изменений.
+   ```jsx
+   function Chat() {
+     return (
+       <div>
+         <h2>Чат</h2>
+         <div className="chat-container">
+           <div className="dialogs">
+             <p>Заказчик 1</p>
+             <p>Заказчик 2</p>
+           </div>
+           <div className="messages">
+             <p>Заказчик: Нужен лендинг за 3 дня.</p>
+             <p>Вы: Ок, могу за 5000 руб.</p>
+             <input type="text" placeholder="Написать..." />
+             <button>Отправить</button>
+           </div>
+         </div>
+       </div>
+     );
+   }
+
+   export default Chat;
+   ```
+
+8. **Стили (`src/App.css`)**:
+   - Добавим стили для фото-обложки.
+   ```css
+   .App {
+     text-align: center;
+     padding: 20px;
+   }
+
+   h1, h2, h3 {
+     color: #303D44;
+     font-family: 'Roboto', sans-serif;
+   }
+
+   nav {
+     margin-bottom: 20px;
+   }
+
+   nav a {
+     margin: 0 10px;
+     color: #303D44;
+     text-decoration: none;
+   }
+
+   input, textarea, select {
+     margin: 10px;
+     padding: 10px;
+     width: 300px;
+     border: 1px solid #303D44;
+   }
+
+   button {
+     padding: 10px 20px;
+     background-color: #42FF00;
+     border: none;
+     cursor: pointer;
+     margin: 10px;
+   }
+
+   ul {
+     list-style: none;
+     padding: 0;
+   }
+
+   li {
+     margin: 20px 0;
+     font-size: 18px;
+   }
+
+   form {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+   }
+
+   .chat-container {
+     display: flex;
+     justify-content: center;
+   }
+
+   .dialogs {
+     width: 200px;
+     border-right: 1px solid #303D44;
+     padding: 10px;
+   }
+
+   .messages {
+     width: 400px;
+     padding: 10px;
+   }
+
+   .messages p {
+     margin: 5px 0;
+   }
+
+   img {
+     max-width: 150px;
+     margin-top: 10px;
+   }
+   ```
+
+#### Что ты получишь?
+- Запусти проект (`npx create-react-app freelance-platform`, `npm start`).
+- Скопируй код в `src/App.js`, `src/components/*` и `src/App.css`.
+- Увидишь сайт с навигацией (Главная, Заказы, Услуги, Профиль, Чат), где есть:
+  - Поиск заказов/услуг на главной.
+  - Список услуг с фильтрацией.
+  - Профиль с услугами и портфолио (название, ссылка, фото).
+  - Формы для услуг и портфолио.
+- Это верстка, которая покрывает всё ТЗ и твои пожелания.
+
+**Задание на сейчас:**
+- Создай проект и вставь код.
+- Попробуй добавить услугу в `ServiceList.js` (например, `<li>Разработка SPA (Разработка) — 15000 руб. <button>Связаться</button></li>`).
+- В `FreelancerProfile.js` добавь проект в портфолио (например, `<li>SPA для блога<br /><a href="https://example.com/blog">Ссылка</a><br /><img src="https://via.placeholder.com/150" alt="Обложка" /></li>`).
+- Напиши, если что-то не работает или хочешь изменить дизайн (например, другие цвета).
+
+---
+
+### Этап 2: База данных (Laravel/MySQL, 3NF)
+Ты просил БД в 3-й нормальной форме, и теперь добавим таблицу для **услуг**. Вот обновлённая структура:
+
+#### Таблицы
+1. **users** (пользователи: фрилансеры и заказчики):
+   - `id` (PK)
+   - `name`
+   - `email` (уникальный)
+   - `password`
+   - `role` (freelancer/customer)
+   - `created_at`, `updated_at`
+2. **orders** (заказы от клиентов):
+   - `id` (PK)
+   - `title`
+   - `description`
+   - `price`
+   - `category` (дизайн/разработка)
+   - `customer_id` (FK > users.id)
+   - `created_at`, `updated_at`
+3. **services** (услуги фрилансеров):
+   - `id` (PK)
+   - `freelancer_id` (FK > users.id)
+   - `title`
+   - `description`
+   - `price`
+   - `category` (дизайн/разработка)
+   - `created_at`, `updated_at`
+4. **portfolios** (портфолио/проекты):
+   - `id` (PK)
+   - `freelancer_id` (FK > users.id)
+   - `title`
+   - `link` (ссылка на проект)
+   - `cover_image` (путь к фото-обложке)
+   - `created_at`, `updated_at`
+5. **messages** (чат):
+   - `id` (PK)
+   - `sender_id` (FK > users.id)
+   - `receiver_id` (FK > users.id)
+   - `order_id` (FK > orders.id, опционально)
+   - `service_id` (FK > services.id, опционально)
+   - `message`
+   - `created_at`, `updated_at`
+6. **skills** (навыки):
+   - `id` (PK)
+   - `name` (дизайн, разработка и т.д.)
+7. **service_skills** (связь услуг и навыков):
+   - `service_id` (FK > services.id)
+   - `skill_id` (FK > skills.id)
+
+#### Почему это 3NF?
+- **1NF:** Все поля атомарны, есть первичные ключи.
+- **2NF:** Нет частичных зависимостей (например, `price` в `services` зависит от `id`).
+- **3NF:** Нет транзитивных зависимостей (например, `category` в `services` и `orders` можно вынести в таблицу, но для простоты оставим строкой).
+- **Услуги и портфолио:** Разделены, чтобы не дублировать данные. Услуги — это предложения, портфолио — выполненные работы.
+
+**Миграции (пример):**
+Для `services`:
+```php
+Schema::create('services', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('freelancer_id')->constrained('users')->onDelete('cascade');
+    $table->string('title');
+    $table->text('description')->nullable();
+    $table->decimal('price', 8, 2);
+    $table->string('category');
+    $table->timestamps();
+});
+```
+
+Для `portfolios`:
+```php
+Schema::create('portfolios', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('freelancer_id')->constrained('users')->onDelete('cascade');
+    $table->string('title');
+    $table->string('link')->nullable();
+    $table->string('cover_image')->nullable();
+    $table->timestamps();
+});
+```
+
+**Пока не делай БД:** Ты сказал, что сначала верстка. Я подготовил структуру, чтобы ты знал, что всё готово. Когда дойдёшь до БД (в мае), я дам полный код миграций и моделей.
+
+---
+
+### Этап 3: Код (React + Laravel)
+После верстки и БД добавим логику:
+- **Регистрация:** Laravel Auth + React-форма.
+- **Фильтрация заказов/услуг:** React с `useState`, Laravel API (`/api/services?category=design`).
+- **CRUD услуг и портфолио:**
+  - React: формы `ServiceForm.js`, `PortfolioForm.js` с отправкой на API.
+  - Laravel: маршруты `/api/services`, `/api/portfolios`.
+- **Чат:** React с WebSocket (Laravel Echo) или polling.
+
+Пример кода для услуг (позже):
+```jsx
+function ServiceList() {
+  const [services, setServices] = useState([]);
+  const [category, setCategory] = useState('all');
+
+  useEffect(() => {
+    fetch(`/api/services?category=${category}`)
+      .then(res => res.json())
+      .then(data => setServices(data));
+  }, [category]);
+
+  return (
+    <div>
+      <h2>Услуги фрилансеров</h2>
+      <select value={category} onChange={e => setCategory(e.target.value)}>
+        <option value="all">Все</option>
+        <option value="design">Дизайн</option>
+        <option value="development">Разработка</option>
+      </select>
+      <ul>
+        {services.map(service => (
+          <li key={service.id}>
+            {service.title} ({service.category}) — {service.price} руб.
+            <button>Связаться</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+```
+
+---
+
+### План до лета (апрель-май)
+Сегодня 15 апреля, ~6 недель до конца мая. Практика идёт, ты учишь React на парах. Вот план:
+- **Апрель:**
+  - **15-21 апреля:** Верстка (Главная, Заказы, Услуги, Профиль, Чат). Запусти код, добавь услугу/проект.
+  - **22-28 апреля:** Доработка верстки (форма услуги, фото-обложка в портфолио).
+- **Май:**
+  - **29 апреля - 5 мая:** БД (миграции для `users`, `services`, `portfolios`).
+  - **6-12 мая:** Регистрация, фильтрация услуг/заказов.
+  - **13-19 мая:** CRUD услуг и портфолио.
+  - **20-26 мая:** Чат, тестирование, GitLab.
+
+---
+
+### Ответ на твой вопрос
+- **Услуги:** Теперь учтены как отдельная сущность. Фрилансер публикует услуги через форму, они видны в профиле и на странице "Услуги".
+- **Портфолио:** Скорректировано под твои требования (название, ссылка, фото-обложка).
+- **Как пользователь даёт услуги?** Через форму в профиле (`ServiceForm.js`), услуги публикуются и отображаются в поиске.
+
+---
+
+### Что делаем сейчас?
+Ты сказал, что верстка первая, так что:
+1. Создай проект:
+   ```bash
+   npx create-react-app freelance-platform
+   cd freelance-platform
+   npm start
+   ```
+2. Скопируй код (`App.js`, `OrderList.js`, `ServiceList.js`, `FreelancerProfile.js`, `ServiceForm.js`, `PortfolioForm.js`, `Chat.js`, `App.css`).
+3. Попробуй:
+   - Добавить услугу в `ServiceList.js`.
+   - Добавить проект в `FreelancerProfile.js` с фото-обложкой.
+4. Напиши, если хочешь другой дизайн или что-то добавить (например, кнопку "Войти" на главную).
+
+**Вопрос:** Есть пожелания по стилю (например, фон, размер фото-обложки)? Хочешь сразу форму услуги доработать?
+
+Я с тобой, чтобы твой сайт для фрилансеров стал хитом! Запускай верстку и пиши, что получилось. ??
+
+```jsx
+import './App.css';
+import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
+import OrderList from './components/OrderList';
+import ServiceList from './components/ServiceList';
+import FreelancerProfile from './components/FreelancerProfile';
+import PortfolioForm from './components/PortfolioForm';
+import ServiceForm from './components/ServiceForm';
+import Chat from './components/Chat';
+
+function App() {
+  return (
+    <Router>
+      <div className="App">
+        <nav>
+          <Link to="/">Главная</Link> | <Link to="/orders">Заказы</Link> |{' '}
+          <Link to="/services">Услуги</Link> | <Link to="/profile">Профиль</Link> |{' '}
+          <Link to="/chat">Чат</Link>
+        </nav>
+        <h1>Freelance Platform</h1>
+        <Routes>
+          <Route path="/" element={<div><input type="text" placeholder="Поиск заказов/услуг..." /><select><option>Все</option><option>Дизайн</option><option>Разработка</option></select></div>} />
+          <Route path="/orders" element={<OrderList />} />
+          <Route path="/services" element={<ServiceList />} />
+          <Route path="/profile" element={<FreelancerProfile />} />
+          <Route path="/portfolio/new" element={<PortfolioForm />} />
+          <Route path="/service/new" element={<ServiceForm />} />
+          <Route path="/chat" element={<Chat />} />
+        </Routes>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
+```
+
+```jsx
+function OrderList() {
+  return (
+    <div>
+      <h2>Заказы</h2>
+      <input type="text" placeholder="Поиск заказов..." />
+      <select>
+        <option>Все</option>
+        <option>Дизайн</option>
+        <option>Разработка</option>
+      </select>
+      <ul>
+        <li>Сверстать лендинг (Веб-разработка) — 5000 руб. <button>Подать заявку</button></li>
+        <li>Настроить API (Бэкенд) — 10000 руб. <button>Подать заявку</button></li>
+      </ul>
+    </div>
+  );
+}
+
+export default OrderList;
+```
+
+```jsx
+function ServiceList() {
+  return (
+    <div>
+      <h2>Услуги фрилансеров</h2>
+      <input type="text" placeholder="Поиск услуг..." />
+      <select>
+        <option>Все</option>
+        <option>Дизайн</option>
+        <option>Разработка</option>
+      </select>
+      <ul>
+        <li>Верстка лендинга (Разработка) — 5000 руб. <button>Связаться</button></li>
+        <li>Дизайн логотипа (Дизайн) — 3000 руб. <button>Связаться</button></li>
+      </ul>
+    </div>
+  );
+}
+
+export default ServiceList;
+```
+
+```jsx
+function FreelancerProfile() {
+  return (
+    <div>
+      <h2>Профиль фрилансера</h2>
+      <p>Имя: Антон Дадоматов</p>
+      <p>Навыки: React, Laravel, JS</p>
+      <p>Рейтинг: 4.8</p>
+      <h3>Услуги</h3>
+      <ul>
+        <li>Верстка лендинга — 5000 руб.</li>
+        <li>Настройка API — 10000 руб.</li>
+      </ul>
+      <button>Добавить услугу</button>
+      <h3>Портфолио</h3>
+      <ul>
+        <li>
+          Лендинг для кафе
+          <br />
+          <a href="https://example.com/cafe">Ссылка</a>
+          <br />
+          <img src="https://via.placeholder.com/150" alt="Обложка" />
+        </li>
+        <li>
+          API для магазина
+          <br />
+          <a href="https://example.com/shop">Ссылка</a>
+          <br />
+          <img src="https://via.placeholder.com/150" alt="Обложка" />
+        </li>
+      </ul>
+      <button>Добавить проект</button>
+    </div>
+  );
+}
+
+export default FreelancerProfile;
+```
+
+```jsx
+function ServiceForm() {
+  return (
+    <form>
+      <h2>Добавить услугу</h2>
+      <input type="text" placeholder="Название услуги" />
+      <textarea placeholder="Описание"></textarea>
+      <input type="number" placeholder="Цена (руб.)" />
+      <input type="text" placeholder="Навыки (через запятую)" />
+      <button type="submit">Опубликовать</button>
+    </form>
+  );
+}
+
+export default ServiceForm;
+```
+
+```jsx
+function PortfolioForm() {
+  return (
+    <form>
+      <h2>Добавить проект в портфолио</h2>
+      <input type="text" placeholder="Название проекта" />
+      <input type="text" placeholder="Ссылка на проект" />
+      <input type="file" accept="image/*" />
+      <button type="submit">Сохранить</button>
+    </form>
+  );
+}
+
+export default PortfolioForm;
+```
+
+```jsx
+function Chat() {
+  return (
+    <div>
+      <h2>Чат</h2>
+      <div className="chat-container">
+        <div className="dialogs">
+          <p>Заказчик 1</p>
+          <p>Заказчик 2</p>
+        </div>
+        <div className="messages">
+          <p>Заказчик: Нужен лендинг за 3 дня.</p>
+          <p>Вы: Ок, могу за 5000 руб.</p>
+          <input type="text" placeholder="Написать..." />
+          <button>Отправить</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Chat;
+```
+
+```css
+.App {
+  text-align: center;
+  padding: 20px;
+}
+
+h1, h2, h3 {
+  color: #303D44;
+  font-family: 'Roboto', sans-serif;
+}
+
+nav {
+  margin-bottom: 20px;
+}
+
+nav a {
+  margin: 0 10px;
+  color: #303D44;
+  text-decoration: none;
+}
+
+input, textarea, select {
+  margin: 10px;
+  padding: 10px;
+  width: 300px;
+  border: 1px solid #303D44;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #42FF00;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin: 20px 0;
+  font-size: 18px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chat-container {
+  display: flex;
+  justify-content: center;
+}
+
+.dialogs {
+  width: 200px;
+  border-right: 1px solid #303D44;
+  padding: 10px;
+}
+
+.messages {
+  width: 400px;
+  padding: 10px;
+}
+
+.messages p {
+  margin: 5px 0;
+}
+
+img {
+  max-width: 150px;
+  margin-top: 10px;
+}
+```

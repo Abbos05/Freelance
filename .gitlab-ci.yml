@@ -1,0 +1,71 @@
+stages:
+  - install
+  - lint
+  - test
+  - build
+
+variables:
+  APP_ENV: testing
+  NODE_ENV: production
+  COMPOSER_ALLOW_SUPERUSER: 1
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - vendor/
+    - node_modules/
+    - public/build/
+    - bootstrap/cache/
+
+# Установка зависимостей
+install_dependencies:
+  stage: install
+  image: node:20
+  before_script:
+    # Установка PHP и расширений
+    - apt-get update && apt-get install -y php-cli php-mbstring php-xml php-curl git unzip
+  script:
+    # Установка Composer
+    - curl -sS https://getcomposer.org/installer | php
+    - php composer.phar install --no-interaction --prefer-dist
+    # Установка frontend-зависимостей
+    - npm ci
+
+# Линт PHP
+php_lint:
+  stage: lint
+  image: php:8.2
+  script:
+    - echo "Проверка PHP-файлов..."
+    - find . -name "*.php" -exec php -l {} \;
+
+# Линт JavaScript
+js_lint:
+  stage: lint
+  image: node:20
+  script:
+    - echo "Проверка JS-файлов..."
+    - npm run lint
+
+# Тестирование (для Laravel)
+phpunit:
+  stage: test
+  image: laravelsail/php82-composer
+  script:
+    - cp .env.example .env
+    - php artisan config:clear
+    - php artisan migrate --force
+    - php artisan test
+
+# Сборка фронтенда (Vue/React)
+build_frontend:
+  stage: build
+  image: node:20
+  script:
+    - echo "Сборка фронтенда..."
+    - npm run build
+  artifacts:
+    paths:
+      - dist/          # Для Vue
+      - public/build/  # Для React + Laravel
+    expire_in: 1 week

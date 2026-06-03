@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+body {
+    background-color: #F6F6F6;
+}
+
+.headerProfile__img {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.headerProfile__img {}
+
+/* profile__data__user */
+
+.profile__data__user {
+    margin-bottom: 60px;
+}
+
+.prfile__block {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+}
+
+.prfile__block .prfile__block__item:first-child {
+    background-color: white;
+    display: flex;
+    max-width: 1100px;
+    min-width: 1099px;
+    padding: 0px 60px 30px 30px;
+
+}
+
+
+.about__block__item__block__list img {
+    margin-top: -20px;
+    border: 5px solid white;
+}
+
+.about__block__item__block {
+    display: flex;
+    /* flex-wrap: wrap; */
+    /* потом добавим для адаптации */
+    gap: 37px;
+}
+
+.about__block__item__block__list .user__name__title {
+    font-weight: 600;
+    font-size: 22px;
+    color: #000;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.accoutn_ver {
+    font-weight: 400;
+    font-size: 20px;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.about__block__item__block__list address {
+    font-weight: 400;
+    font-size: 20px;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.date_ver {
+    font-weight: 400;
+    font-size: 20px;
+    color: #000;
+}
+
+/*  */
+
+.user__name {
+    font-weight: 600;
+    font-size: 32px;
+    color: #04b70a;
+
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.about__block__item__block__list>h3 {
+    font-weight: 600;
+    font-size: 28px;
+    color: #000;
+    margin-bottom: 15px;
+}
+
+.user__info {
+    font-weight: 500;
+    font-size: 20px;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.btn__block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-left: 60px;
+    padding-top: 44px;
+}
+
+.btn__block a {
+    font-weight: 700;
+    font-size: 22px;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background-color: #04b70a;
+    padding: 17px 27px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.btn__block a:hover{
+    opacity: 0.80;
+}
+.btn__block a:last-child {
+    background-color: red;
+}
+
+/* portfolio  */
+
+.portfolio{
+    margin-bottom: 60px;
+}
+
+.portfolio>div>h2{
+    margin-bottom: 25px;
+}
+.portfolio__block{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 25px;
+    flex-wrap: wrap;
+
+}
+.portfolio__block__item img{
+    transition: 0.3s;
+    cursor: pointer;
+    border: 1px solid #000;
+    border-radius: 7px;
+}
+.portfolio__block__item img:hover{
+    opacity: 0.85;
+}
+.portfolio__block__item img::after{
+    background-color: #000;
+}

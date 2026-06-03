@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Добавление услуг</title>
+</head>
+
+<body>
+
+    <section class="project">
+        <div class="container">
+            <h2>Создание услуг</h2>
+            <div class="project__block">
+                <form action="">
+                    <label for="nameservice">Назвние задачи</label>
+                    <input type="text" placeholder="Введите название задачи" required>
+                    <p><span>0</span> из 60 символов</p>
+                    
+                    <label for="descriptionservive">Детальное описание задачи</label>
+                    <textarea name="" id="" cols="72" rows="1" placeholder="Опишите, что именно вы сможете делать, в каком объеме, за какой срок и т.д"></textarea>
+                    <label for="rubrika">Рубрика</label>
+                    <select name="rubrika" id="rubrika">
+                        <option value="RubrikaOne" selected disabled> Выберите рубрику</option>
+                        <option value="RubrikaOne"> Создание сайта</option>
+                    </select>
+                    <br>
+                    <br>
+                    <label for="price">Цена не более 1 млн рублей</label>
+                    <input type="text" name="price" id="price" placeholder="₽  Введите цену">
+                    <label for="imgProject">Обложка проекта
+                    </label>
+                    <input type="file">
+                    <div>
+                    <button type="submit">Разместить</button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

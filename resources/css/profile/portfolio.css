@@ -1,0 +1,113 @@
+/* portfolio */
+.portfolio {
+  margin-bottom: 60px;
+}
+
+.portfolio > div > h2 {
+  margin-bottom: 25px;
+  font-weight: 600;
+  font-size: 32px;
+  margin-top: 25px;
+}
+
+.portfolio__block {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+  margin-top: 20px;
+}
+
+.portfolio__block__item {
+  position: relative;
+  height: 375px; 
+  min-width: 200px;
+}
+
+.portfolio__image__wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #000;
+  border-radius: 7px;
+}
+
+.portfolio__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Изображение заполняет контейнер */
+  transition: opacity 0.3s ease;
+}
+
+.portfolio__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* Затемнение */
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* Отступ между заголовком и кнопкой */
+  transition: opacity 0.3s ease;
+}
+
+.portfolio__block__item:hover .portfolio__overlay {
+  opacity: 1; /* Показываем оверлей при наведении */
+}
+
+.portfolio__block__item:hover .portfolio__image {
+  opacity: 0.85; /* Легкое затемнение изображения */
+}
+
+.portfolio__title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  padding: 0 10px;
+  word-break: break-word; /* Перенос длинных заголовков */
+}
+
+.portfolio__delete__button {
+  background: #dc2626; /* Красный цвет для удаления */
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.portfolio__delete__button:hover {
+  background: #b91c1c; /* Темнее при наведении */
+}
+
+.no-portfolio {
+  text-align: center;
+  padding: 20px;
+}
+
+.no-portfolio p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.create-link {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.create-link:hover {
+  text-decoration: underline;
+}

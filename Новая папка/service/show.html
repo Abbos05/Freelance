@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceShow</title>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="viewService">
+            <div class="viewService__item">
+                <h2 class="viewService__header">Текст</h2>
+                <!--  -->
+                <div class="slider_Two__item">
+                    <div class="imgViewSerice">
+                        <img src="img/slider2.jpg" id="fotoss" alt="" class="section__img">
+                    </div>
+                    <div class="slider_Two__item__1">
+                        <div class=" btm__slider">
+                            <div class="slider__icon">
+                                <img src="img/left.png" alt="1" onclick="click__img()">
+                            </div>
+                            <div class="slider__icon1">
+                                <img src="img/right.png" alt="2" onclick="click__img()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--  -->
+                <div class="countImgView">
+                    <p>1 из 1</p>
+                </div>
+            </div>
+            <div class="viewService__item">
+                <p class="priceService"><span>Сумма</span>Детали заказа</p>
+                <div class="service__user__block">
+                    <div class="service__user">
+                        <img src="img/profileshow.png" alt="">
+                        <p class="service__user__name">Имя пользователя</p>
+                    </div>
+                    <p class="review"><img src="img/review.png" alt=""> 4,9 <span>(5)</span></p>
+                </div>
+                <div class="textViewService">
+                    <p>Доработка до 100% результата</p>
+                    <p><span>1</span> дней на выполнение</p>
+                    <p>Выполнено заказов <span>1</span></p>
+                    <p><span>1</span> оценка в заказах</p>
+                    <p>Заказов в работе <span>0</span></p>
+                </div>
+                <div class="viewServiceBtn">
+                    <button>Связаться с продавцом</button>
+                    <button>Заказать за <span>0р</span></button>
+                </div>
+            </div>
+        </div>
+        <div class="viewServiceOfOrder">
+            <h2>Об этом заказе</h2>
+            <p>
+                Текст
+            </p>
+        </div>
+    </div>
+</body>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .container {
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+
+   
+</style>
+<script>
+
+    // Слайдер
+    const images__left = document.querySelectorAll('.slider__icon img');
+    const images__right = document.querySelectorAll('.slider__icon1 img');
+    const currentPhoto = document.getElementById('fotoss');
+    let currentImageIndex = 1;
+
+    // lines__cliks Слайдер
+    images__left.forEach((img, index) => {
+        img.addEventListener('click', () => {
+            currentImageIndex--;
+            if (currentImageIndex < 1) {
+                currentImageIndex = 5;
+            }
+            currentPhoto.src = 'img/slider' + (currentImageIndex) + '.jpg';
+        });
+    });
+    images__right.forEach((img, index) => {
+        img.addEventListener('click', () => {
+            currentImageIndex++;
+            if (currentImageIndex > 5) {
+                currentImageIndex = 1;
+            }
+
+            currentPhoto.src = 'img/slider' + (currentImageIndex) + '.jpg';
+        });
+    });
+    images__right.forEach((img, index) => {
+        setInterval(() => {
+            img.click();
+        }, 5000);
+    });
+//  // lines__cliks Слайдер
+
+
+</script>
+
+</html>
